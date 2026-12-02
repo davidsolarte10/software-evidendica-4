@@ -1,0 +1,42 @@
+2026-12-02 07:59:23,272 | INFO | === INICIO DE SIMULACIÓN - SISTEMA SOFTWARE FJ ===
+2026-12-02 07:59:23,273 | INFO | --- Operación #1: Registrar cliente válido (Laura Gómez) ---
+2026-12-02 07:59:23,274 | INFO | Operación #1 exitosa: Cliente [CLI-01] - Nombre: Laura Gómez | Correo: laura.gomez@correo.com | Teléfono: 3104567890
+2026-12-02 07:59:23,274 | INFO | Fin de intento de Operación #1 (Total corridas: 1).
+2026-12-02 07:59:23,275 | INFO | --- Operación #2: Intentar registrar cliente con correo inválido ---
+2026-12-02 07:59:23,275 | ERROR | Fallo en Operación #2 -> Error (DatoInvalidoError): Correo electrónico inválido: 'carlos_sin_arroba.com'.
+2026-12-02 07:59:23,276 | INFO | Fin de intento de Operación #2 (Total corridas: 2).
+2026-12-02 07:59:23,277 | INFO | --- Operación #3: Registrar cliente válido (Andrés Pérez) ---
+2026-12-02 07:59:23,277 | INFO | Operación #3 exitosa: Cliente [CLI-03] - Nombre: Andrés Pérez | Correo: andres.perez@empresa.co | Teléfono: 3209876543
+2026-12-02 07:59:23,281 | INFO | Fin de intento de Operación #3 (Total corridas: 3).
+2026-12-02 07:59:23,282 | INFO | --- Operación #4: Intentar registrar cliente sin nombre ---
+2026-12-02 07:59:23,282 | ERROR | Fallo en Operación #4 -> Error (ParametroFaltanteError): El nombre del cliente es obligatorio.
+2026-12-02 07:59:23,282 | INFO | Fin de intento de Operación #4 (Total corridas: 4).
+2026-12-02 07:59:23,283 | INFO | --- Operación #5: Crear servicio ReservaSala válido ---
+2026-12-02 07:59:23,284 | INFO | Operación #5 exitosa: Reserva de Sala 'Sala Ejecutiva A' (Capacidad: 12 personas, Tarifa/hora: $50000.0).
+2026-12-02 07:59:23,285 | INFO | Fin de intento de Operación #5 (Total corridas: 5).
+2026-12-02 07:59:23,287 | INFO | --- Operación #6: Crear servicio AlquilerEquipo válido ---
+2026-12-02 07:59:23,289 | INFO | Operación #6 exitosa: Alquiler de Equipo 'Proyector HD' (Tipo: Audiovisual, Tarifa/día: $35000.0).
+2026-12-02 07:59:23,289 | INFO | Fin de intento de Operación #6 (Total corridas: 6).
+2026-12-02 07:59:23,290 | INFO | --- Operación #7: Crear servicio AsesoriaEspecializada no disponible ---
+2026-12-02 07:59:23,294 | INFO | Operación #7 exitosa: Asesoría Especializada 'Consultoría Cloud' (Área: Arquitectura, Tarifa/sesión: $120000.0).
+2026-12-02 07:59:23,295 | INFO | Fin de intento de Operación #7 (Total corridas: 7).
+2026-12-02 07:59:23,296 | INFO | --- Operación #8: Intentar crear servicio con tarifa negativa ---
+2026-12-02 07:59:23,296 | ERROR | Fallo en Operación #8 -> Error (CalculoInconsistenteError): La tarifa base debe ser mayor que cero.
+2026-12-02 07:59:23,297 | INFO | Fin de intento de Operación #8 (Total corridas: 8).
+2026-12-02 07:59:23,298 | INFO | --- Operación #9: Crear y procesar reserva válida con descuento e impuesto ---
+2026-12-02 07:59:23,298 | INFO | Operación #9 exitosa: Reserva [RES-01] | Estado: PROCESADA | Cliente: Laura Gómez | Servicio: Sala Ejecutiva A | Duración: 3.0 | Total: $160650.0 | Costo con 10% desc y 19% IVA: $160650.0
+2026-12-02 07:59:23,298 | INFO | Fin de intento de Operación #9 (Total corridas: 9).
+2026-12-02 07:59:23,299 | INFO | --- Operación #10: Intentar confirmar reserva de servicio no disponible ---
+2026-12-02 07:59:23,299 | ERROR | Fallo en Operación #10 -> Error principal (ReservaInvalidaError): No fue posible confirmar la reserva 'RES-02'. | Causa original (ServicioNoDisponibleError): El servicio 'Consultoría Cloud' no está disponible en este momento.
+2026-12-02 07:59:23,300 | INFO | Fin de intento de Operación #10 (Total corridas: 10).
+2026-12-02 07:59:23,301 | INFO | --- Operación #11: Crear reserva válida y cancelarla ---
+2026-12-02 07:59:23,307 | INFO | Operación #11 exitosa: Reserva [RES-03] | Estado: CANCELADA | Cliente: Andrés Pérez | Servicio: Proyector HD | Duración: 2.0 | Total: $70000.0
+2026-12-02 07:59:23,308 | INFO | Fin de intento de Operación #11 (Total corridas: 11).
+2026-12-02 07:59:23,310 | INFO | --- Operación #12: Intentar cancelar una reserva ya procesada ---
+2026-12-02 07:59:23,312 | ERROR | Fallo en Operación #12 -> Error (OperacionNoPermitidaError): No se puede cancelar la reserva 'RES-01' porque ya fue procesada.
+2026-12-02 07:59:23,313 | INFO | Fin de intento de Operación #12 (Total corridas: 12).
+2026-12-02 07:59:23,313 | INFO | === RESUMEN FINAL DEL SISTEMA SOFTWARE FJ ===
+2026-12-02 07:59:23,314 | INFO | Clientes registrados en memoria: 2
+2026-12-02 07:59:23,315 | INFO | Servicios registrados en memoria: 3
+2026-12-02 07:59:23,315 | INFO | Reservas registradas en memoria: 2
+2026-12-02 07:59:23,323 | INFO | Operaciones ejecutadas sin detener el programa: 12
